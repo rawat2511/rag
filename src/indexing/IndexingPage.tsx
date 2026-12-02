@@ -97,6 +97,7 @@ export default function IndexingPage() {
           <a href="#/">Pipeline</a>
           <a href="#/indexing" className="on" aria-current="page">Indexing</a>
           <a href="#/bm25">BM25</a>
+          <a href="#/architecture">Architecture</a>
         </div>
         <span />
       </nav>

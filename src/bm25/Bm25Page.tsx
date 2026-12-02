@@ -190,6 +190,7 @@ export default function Bm25Page() {
           <a href="#/">Pipeline</a>
           <a href="#/indexing">Indexing</a>
           <a href="#/bm25" className="on" aria-current="page">BM25</a>
+          <a href="#/architecture">Architecture</a>
         </div>
         <span />
       </nav>
