@@ -1,15 +1,25 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentType, type LazyExoticComponent } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const App = lazy(() => import('./App'));
-const IndexingPage = lazy(() => import('./indexing/IndexingPage'));
-const Bm25Page = lazy(() => import('./bm25/Bm25Page'));
-const ArchitecturePage = lazy(() => import('./architecture/ArchitecturePage'));
+const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
+  app: lazy(() => import('./App')),
+  learn: lazy(() => import('./learn/LearnPage')),
+  chunking: lazy(() => import('./learn/ChunkingPage')),
+  embeddings: lazy(() => import('./learn/EmbeddingsPage')),
+  indexing: lazy(() => import('./indexing/IndexingPage')),
+  bm25: lazy(() => import('./bm25/Bm25Page')),
+  fusion: lazy(() => import('./learn/FusionPage')),
+  prompting: lazy(() => import('./learn/PromptingPage')),
+  evaluation: lazy(() => import('./learn/EvaluationPage')),
+  patterns: lazy(() => import('./learn/PatternsPage')),
+  architecture: lazy(() => import('./architecture/ArchitecturePage')),
+};
 
+/** "#/bm25/idf" → "bm25"; anything unknown → the live pipeline. */
 const route = () => {
-  const h = location.hash;
-  return h.startsWith('#/indexing') ? 'indexing' : h.startsWith('#/bm25') ? 'bm25' : h.startsWith('#/architecture') ? 'architecture' : 'app';
+  const id = location.hash.replace(/^#\/?/, '').split('/')[0];
+  return id in PAGES ? id : 'app';
 };
 
 function Root() {
@@ -23,7 +33,8 @@ function Root() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  return <Suspense fallback={null}>{page === 'indexing' ? <IndexingPage /> : page === 'bm25' ? <Bm25Page /> : page === 'architecture' ? <ArchitecturePage /> : <App />}</Suspense>;
+  const Page = PAGES[page];
+  return <Suspense fallback={null}><Page /></Suspense>;
 }
 
 createRoot(document.getElementById('root')!).render(<Root />);

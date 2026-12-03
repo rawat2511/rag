@@ -24,6 +24,23 @@ The whole pipeline runs in the browser. There is no backend, the document never 
 
 Hovering a chunk anywhere highlights the same chunk in every other view. Retrieval mode (hybrid, dense only, BM25 only), re-ranking, top-K and context size can be switched to compare results.
 
+## Learning path
+
+Besides the live pipeline, RAG Lens has ten interactive lessons (start at `#/learn`). Every diagram is a three.js scene you can rotate, zoom and click; on phones the wide diagrams turn to run top to bottom.
+
+| Lesson | What you can play with |
+| --- | --- |
+| Start | LLM alone vs LLM + retrieval, the pipeline in eight steps, a 10-question quiz, a searchable glossary |
+| Chunking | Five strategies (fixed characters, fixed words, sentence-aware, recursive, semantic) on live text, with size and overlap sliders and a search that shows whether the answer survives a boundary |
+| Embeddings | Two vectors you drag around a 3D sphere to see cosine similarity; the real MiniLM model on your own sentences, with a similarity matrix, a 3D map and search |
+| Vector indexes | 3D animations of seven ANN indexes |
+| BM25 | The formula built up in six chapters, plus a tunable playground |
+| Fusion | Re-order vector and BM25 result lists and watch RRF or weighted fusion merge them; re-rank with illustrative scores or the real cross-encoder |
+| Prompting | Build a prompt under a token budget; see when the answer is grounded, an honest "I don't know", or a hallucination |
+| Evaluation | Grade results and watch Precision@k, Recall@k, MRR and nDCG update; judge an answer's faithfulness claim by claim |
+| Patterns | Interactive 3D flows for query rewriting, multi-query, HyDE, parent-child, contextual retrieval, metadata filters, agentic RAG and GraphRAG |
+| Architecture | A 3D flow diagram of this app (drag to orbit, click a block for details) with step-by-step walkthroughs, plus a 3D runtime-layers view |
+
 ## Architecture
 
 ```mermaid

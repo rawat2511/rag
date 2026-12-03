@@ -5,6 +5,7 @@ import { BM25, tokenize } from '../lib/bm25';
 import { B, DOCS, K1, QUERY } from './corpus';
 import { CHAPTERS, type Chapter } from './scenes';
 import '../indexing/indexing.css';
+import { LessonFooter, Nav } from '../learn/Nav';
 import './bm25.css';
 
 const TERM_COLORS = ['#58a8ff', '#f277b6', '#ffab3d', '#4fd6a8', '#8f7bff', '#5fd8e8', '#ffd95e'];
@@ -184,16 +185,7 @@ export default function Bm25Page() {
 
   return (
     <div className="app ix">
-      <nav className="topbar">
-        <a className="logo" href="#/"><span className="logo-mark" />RAG Lens</a>
-        <div className="ix-nav">
-          <a href="#/">Pipeline</a>
-          <a href="#/indexing">Indexing</a>
-          <a href="#/bm25" className="on" aria-current="page">BM25</a>
-          <a href="#/architecture">Architecture</a>
-        </div>
-        <span />
-      </nav>
+      <Nav current="bm25" />
 
       <header className="ix-hero">
         <p className="eyebrow">Keyword search · Okapi BM25</p>
@@ -297,6 +289,7 @@ export default function Bm25Page() {
         <span><i style={{ background: '#ff6b6b' }} />removed</span>
         <span className="ix-keys">Space play/pause · ← → step · drag to orbit</span>
       </footer>
+      <LessonFooter current="bm25" />
     </div>
   );
 }

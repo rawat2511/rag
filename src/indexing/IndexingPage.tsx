@@ -3,6 +3,7 @@ import { ALGOS, type AlgoDef, type Rating } from './algorithms';
 import { IndexScene, type FrameInfo, type SceneApi } from './IndexScene';
 import { Spotlight } from './Spotlight';
 import './indexing.css';
+import { LessonFooter, Nav } from '../learn/Nav';
 
 const RATING_LABELS: [keyof Rating, string][] = [
   ['speed', 'Query speed'],
@@ -91,16 +92,7 @@ export default function IndexingPage() {
 
   return (
     <div className="app ix">
-      <nav className="topbar">
-        <a className="logo" href="#/"><span className="logo-mark" />RAG Lens</a>
-        <div className="ix-nav">
-          <a href="#/">Pipeline</a>
-          <a href="#/indexing" className="on" aria-current="page">Indexing</a>
-          <a href="#/bm25">BM25</a>
-          <a href="#/architecture">Architecture</a>
-        </div>
-        <span />
-      </nav>
+      <Nav current="indexing" />
 
       <header className="ix-hero">
         <p className="eyebrow">Vector indexing · 7 algorithms</p>
@@ -224,6 +216,7 @@ export default function IndexingPage() {
         <span><i style={{ background: '#ff6b6b' }} />true neighbour the index missed</span>
         <span className="ix-keys">Space play/pause · ← → step · drag to orbit</span>
       </footer>
+      <LessonFooter current="indexing" />
     </div>
   );
 }

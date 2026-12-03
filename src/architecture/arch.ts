@@ -14,9 +14,9 @@ export interface Layer {
 }
 
 export const LAYERS: Layer[] = [
-  { id: 'cloud', label: 'External services', sub: 'Fetched over HTTPS', y: 4.2, color: '#f277b6' },
+  { id: 'cloud', label: 'External services', sub: 'Fetched over HTTPS', y: 5, color: '#f277b6' },
   { id: 'main', label: 'Browser · main thread', sub: 'React UI + retrieval maths', y: 0, color: '#58a8ff' },
-  { id: 'worker', label: 'Browser · Web Worker', sub: 'Neural models, off the UI thread', y: -4.2, color: '#4fd6a8' },
+  { id: 'worker', label: 'Browser · Web Worker', sub: 'Neural models, off the UI thread', y: -5, color: '#4fd6a8' },
 ];
 
 export interface ArchNode {
@@ -37,74 +37,74 @@ const C = { io: '#d6d5d0', parse: '#5fd8e8', dense: '#58a8ff', sparse: '#ffab3d'
 
 export const NODES: ArchNode[] = [
   {
-    id: 'upload', label: 'Document', tech: 'PDF · TXT · MD', layer: 'main', x: -10, z: -2.2, color: C.io,
+    id: 'upload', label: 'Document', tech: 'PDF · TXT · MD', layer: 'main', x: -11.8, z: -3.2, color: C.io,
     detail: 'The visitor drops a file or loads the sample. It is read with the File API and never uploaded anywhere.',
     facts: [['Formats', 'PDF, TXT, Markdown'], ['Limit', `${MAX_PAGES} pages`], ['Leaves the tab?', 'No']],
   },
   {
-    id: 'parse', label: 'Parser', tech: 'pdf.js', layer: 'main', x: -6.6, z: -2.2, color: C.parse,
+    id: 'parse', label: 'Parser', tech: 'pdf.js', layer: 'main', x: -8, z: -3.2, color: C.parse,
     detail: 'pdf.js extracts text page by page in its own worker, so every chunk can cite the pages it came from.',
     facts: [['Package', 'pdfjs-dist'], ['Output', 'text per page'], ['Runs in', 'pdf.js worker']],
     file: 'src/lib/pdf.ts',
   },
   {
-    id: 'chunk', label: 'Chunker', tech: 'Sentence-aware', layer: 'main', x: -3.2, z: -2.2, color: C.parse,
+    id: 'chunk', label: 'Chunker', tech: 'Sentence-aware', layer: 'main', x: -4.2, z: -3.2, color: C.parse,
     detail: 'Text is split on sentence boundaries into windows of about 160 words, with the last ~30 words of each chunk repeated at the start of the next so ideas that span a boundary stay findable.',
     facts: [['Default size', '160 words'], ['Default overlap', '30 words'], ['Library', 'none (custom)']],
     file: 'src/lib/chunker.ts',
   },
   {
-    id: 'bm25', label: 'BM25 index', tech: 'Inverted index', layer: 'main', x: 0.2, z: -3.9, color: C.sparse,
+    id: 'bm25', label: 'BM25 index', tech: 'Inverted index', layer: 'main', x: -2.2, z: 0, color: C.sparse,
     detail: 'A keyword index written from scratch: tokenise, drop stop-words, fold plurals, store postings per term. At query time each term adds IDF × saturated term frequency, normalised by chunk length.',
     facts: [['k₁', '1.5'], ['b', '0.75'], ['Structure', 'Map<term, postings>']],
     file: 'src/lib/bm25.ts',
   },
   {
-    id: 'vindex', label: 'Vector index', tech: 'Flat Float32Array', layer: 'main', x: 4, z: -0.4, color: C.dense,
+    id: 'vindex', label: 'Vector index', tech: 'Flat Float32Array', layer: 'main', x: 2.6, z: 0, color: C.dense,
     detail: 'This is the "vector database". All chunk vectors live in one Float32Array (n × 384) in memory. Search is exact brute force: a dot product with every chunk, which equals cosine similarity because the vectors are L2-normalised.',
     facts: [['Type', 'in-memory, exact kNN'], ['Metric', 'cosine (dot product)'], ['Cost', 'O(n × 384) per query']],
     file: 'src/lib/vector.ts',
   },
   {
-    id: 'query', label: 'Question', tech: 'User query', layer: 'main', x: -10, z: 2.8, color: C.final,
+    id: 'query', label: 'Question', tech: 'User query', layer: 'main', x: -6.5, z: 3.2, color: C.final,
     detail: 'The question takes two paths at once: it is embedded for dense search and tokenised for BM25.',
     facts: [['Dense path', 'MiniLM embedding'], ['Keyword path', 'BM25 terms + IDF']],
   },
   {
-    id: 'rrf', label: 'Fusion', tech: 'Reciprocal Rank Fusion', layer: 'main', x: 7, z: 3, color: C.fuse,
+    id: 'rrf', label: 'Fusion', tech: 'Reciprocal Rank Fusion', layer: 'main', x: 7.4, z: 0, color: C.fuse,
     detail: 'Dense and BM25 results are merged by rank, not score: each chunk gets Σ 1 / (60 + rank) over the lists it appears in. Scores from the two retrievers are not comparable, but ranks are.',
     facts: [['Formula', 'Σ 1 / (k + rank)'], ['k', '60'], ['Candidates', 'top-K from each (default 10)']],
     file: 'src/lib/vector.ts',
   },
   {
-    id: 'context', label: 'Context', tech: 'Top-N chunks', layer: 'main', x: 10.2, z: 1.6, color: C.final,
+    id: 'context', label: 'Context', tech: 'Top-N chunks', layer: 'main', x: 11.8, z: 3.2, color: C.final,
     detail: 'The best re-ranked chunks (default 4) are numbered and packed into the prompt so the model can cite them as [1], [2]…',
     facts: [['Default N', '4'], ['Citations', 'numbered chunks + pages']],
   },
   {
-    id: 'answer', label: 'Answer', tech: 'Streamed, cited', layer: 'main', x: 12.6, z: -0.6, color: C.final,
+    id: 'answer', label: 'Answer', tech: 'Streamed, cited', layer: 'main', x: 11.8, z: -3.2, color: C.final,
     detail: 'Tokens stream back into the UI as they arrive. Hovering a citation highlights that chunk in every view.',
     facts: [['Transport', 'Server-sent events'], ['Optional', 'yes, retrieval works without it']],
   },
   {
-    id: 'embedder', label: 'Bi-encoder', tech: 'all-MiniLM-L6-v2', layer: 'worker', x: 0.6, z: 0.6, color: C.dense,
+    id: 'embedder', label: 'Bi-encoder', tech: 'all-MiniLM-L6-v2', layer: 'worker', x: 2.6, z: -3.2, color: C.dense,
     detail: 'Turns each chunk (and the question) into a 384-number vector. Mean pooling over token embeddings, then L2 normalisation. Runs through Transformers.js on ONNX Runtime Web, on WebGPU when a fast GPU is present, otherwise multi-threaded WebAssembly.',
     facts: [['Model', EMBED_MODEL], ['Dimensions', String(EMBED_DIM)], ['Precision', 'q8 (WASM) · fp32 (WebGPU)'], ['Batch', '8 (WASM) · 16 (WebGPU)']],
     file: 'src/workers/ml.worker.ts',
   },
   {
-    id: 'reranker', label: 'Cross-encoder', tech: 'ms-marco-MiniLM-L-6-v2', layer: 'worker', x: 8, z: 0.4, color: C.rerank,
+    id: 'reranker', label: 'Cross-encoder', tech: 'ms-marco-MiniLM-L-6-v2', layer: 'worker', x: 7.4, z: 3.2, color: C.rerank,
     detail: 'The re-ranker. It reads the question and one chunk together and outputs a single relevance logit, so it judges how well that chunk answers the question. Slower than the bi-encoder, so it only scores the fused shortlist.',
     facts: [['Model', RERANK_MODEL], ['Trained on', 'MS MARCO passage ranking'], ['Output', '1 logit per (query, chunk)'], ['Batch', '4 pairs']],
     file: 'src/workers/ml.worker.ts',
   },
   {
-    id: 'hf', label: 'Model hub', tech: 'Hugging Face', layer: 'cloud', x: 3.6, z: -1.6, color: C.llm,
+    id: 'hf', label: 'Model hub', tech: 'Hugging Face', layer: 'cloud', x: 7.4, z: -3.2, color: C.llm,
     detail: 'ONNX weights for both models are downloaded once from the Hugging Face Hub and cached by the browser.',
     facts: [['Files', 'ONNX weights + tokenizer'], ['Cached in', 'browser Cache Storage']],
   },
   {
-    id: 'llm', label: 'LLM API', tech: 'Claude · GPT · Gemini · DeepSeek', layer: 'cloud', x: 11.2, z: 1.4, color: C.llm,
+    id: 'llm', label: 'LLM API', tech: 'Claude · GPT · Gemini · DeepSeek', layer: 'cloud', x: 11.8, z: 0, color: C.llm,
     detail: 'Optional generation step. The visitor picks a provider and pastes their own key; the request goes straight from the browser to that provider. Claude uses the Anthropic SDK, the others use their streaming REST APIs.',
     facts: [['Default', 'Claude (Anthropic SDK)'], ['Others', 'OpenAI, Gemini, DeepSeek'], ['Key storage', 'sessionStorage, this tab only']],
     file: 'src/lib/llm.ts',

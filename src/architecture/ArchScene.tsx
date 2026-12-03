@@ -9,7 +9,7 @@ import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer
 import { LAYERS, LINKS, NODES, type Flow } from './arch';
 
 const BG = '#030305';
-const PLATE = { w: 27, d: 10.4, cx: 1.3, cz: 0.1 };
+const PLATE = { w: 27.4, d: 9.6, cx: 0, cz: 0 };
 const FLOW_COLOR: Record<Flow, string> = { ingest: '#5fd8e8', query: '#ffd95e', model: '#f277b6' };
 const layerY = (id: string) => LAYERS.find((l) => l.id === id)!.y;
 
@@ -46,10 +46,10 @@ export function ArchScene({ flow, selected, onSelect }: Props) {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(BG);
-    scene.fog = new THREE.Fog(BG, 26, 52);
+    scene.fog = new THREE.Fog(BG, 30, 60);
     const camera = new THREE.PerspectiveCamera(36, 2, 0.1, 200);
-    const target = new THREE.Vector3(1.6, -0.9, 0);
-    const BASE_POSE = new THREE.Vector3(5, 8.2, 31);
+    const target = new THREE.Vector3(0, -0.6, 0);
+    const BASE_POSE = new THREE.Vector3(3, 12.5, 32);
 
     scene.add(new THREE.HemisphereLight('#dfe6ff', '#1a1626', 1.1));
     const sun = new THREE.DirectionalLight('#ffffff', 1.4);
@@ -110,8 +110,8 @@ export function ArchScene({ flow, selected, onSelect }: Props) {
       tag.style.setProperty('--c', layer.color);
       tag.innerHTML = `<b>${layer.label}</b><small>${layer.sub}</small>`;
       const tagObj = new CSS2DObject(tag);
-      tagObj.position.set(x0 + 0.2, layer.y - 0.4, z1);
-      tagObj.center.set(0, 0);
+      tagObj.position.set(x0 - 0.4, layer.y - 0.4, 0);
+      tagObj.center.set(1, 0.5);
       root.add(tagObj);
     }
 
@@ -232,7 +232,7 @@ export function ArchScene({ flow, selected, onSelect }: Props) {
       bloom.resolution.set(width / 2, height / 2);
       camera.aspect = width / height;
       // Keep the whole 27-unit-wide stack in view on narrow screens.
-      const fit = Math.max(1, 1.85 / camera.aspect);
+      const fit = Math.max(1, 2.05 / camera.aspect);
       camera.position.copy(target).add(BASE_POSE.clone().sub(target).multiplyScalar(fit));
       camera.updateProjectionMatrix();
       host.classList.toggle('arch-compact', width < 760);
